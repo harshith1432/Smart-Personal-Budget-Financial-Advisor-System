@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget AI - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body
+    class="bg-gray-50 text-gray-800 transition-colors duration-300 dark:bg-gray-900 dark:text-gray-100 flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside
+        class="w-64 bg-white dark:bg-gray-800 shadow-lg flex flex-col transition-transform transform -translate-x-full md:translate-x-0 absolute md:relative z-20 h-full"
+        id="sidebar">
+        <div class="h-16 flex items-center justify-between px-6 border-b dark:border-gray-700">
+            <span class="text-2xl font-bold text-blue-600 dark:text-blue-400">SmartBudget <i
+                    class="fas fa-robot"></i></span>
+            <button class="md:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+                id="closeSidebar">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto w-full">
+            <a href="#"
+                class="nav-btn active flex items-center py-3 px-4 rounded-lg bg-blue-50 text-blue-600 dark:bg-gray-700 dark:text-blue-400"
+                data-target="dashboard">
+                <i class="fas fa-chart-line w-6"></i> Dashboard
+            </a>
+            <a href="#"
+                class="nav-btn flex items-center py-3 px-4 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 transition"
+                data-target="expenses">
+                <i class="fas fa-receipt w-6"></i> Expenses
+            </a>
+            <a href="#"
+                class="nav-btn flex items-center py-3 px-4 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 transition"
+                data-target="budgets">
+                <i class="fas fa-wallet w-6"></i> Budgets
+            </a>
+            <a href="#"
+                class="nav-btn flex items-center py-3 px-4 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 transition"
+                data-target="aiAdvisor">
+                <i class="fas fa-magic w-6"></i> AI Advisor
+            </a>
+            <a href="#"
+                class="nav-btn flex items-center py-3 px-4 rounded-lg text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700 transition"
+                data-target="settings">
+                <i class="fas fa-cog w-6"></i> Settings
+            </a>
+        </nav>
+        <div class="p-4 border-t dark:border-gray-700">
+            <button id="logoutBtn"
+                class="w-full flex items-center justify-center py-2 px-4 text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-gray-700 rounded-lg transition">
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-full overflow-hidden relative">
+        <!-- Header -->
+        <header class="h-16 bg-white dark:bg-gray-800 shadow flex items-center justify-between px-6 z-10 w-full">
+            <div class="flex items-center">
+                <button
+                    class="md:hidden text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mr-4"
+                    id="openSidebar">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <h2 class="text-xl font-semibold hidden sm:block" id="pageTitle">Dashboard Overview</h2>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="generateReportBtn"
+                    class="bg-indigo-100 text-indigo-700 px-3 py-1.5 rounded text-sm hover:bg-indigo-200 dark:bg-indigo-900/50 dark:text-indigo-300 transition hidden sm:flex items-center">
+                    <i class="fas fa-file-pdf mr-1"></i> Export
+                </button>
+                <button id="themeToggle"
+                    class="p-2 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                    <i class="fas fa-moon text-gray-800 hidden dark:inline dark:text-gray-200"></i>
+                    <i class="fas fa-sun text-yellow-500 inline dark:hidden"></i>
+                </button>
+                <div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dynamic Content Area -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-gray-900 p-4 sm:p-6 w-full"
+            id="mainContent">
+
+            <!-- Views container -->
+            <div id="views">
+                <!-- Dashboard View -->
+                <div id="dashboardView" class="view-section animate-fade-in">
+                    <!-- Summary Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-6 border-l-4 border-blue-500">
+                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase">Total Balance
+                            </h3>
+                            <p class="text-3xl font-bold mt-2" id="sumBalance">₹0.00</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-6 border-l-4 border-red-500">
+                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase">Monthly Expenses
+                            </h3>
+                            <p class="text-3xl font-bold mt-2 text-red-600 dark:text-red-400" id="sumExpenses">₹0.00</p>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-6 border-l-4 border-green-500">
+                            <h3 class="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase">Monthly Income
+                            </h3>
+                            <p class="text-3xl font-bold mt-2 text-green-600 dark:text-green-400" id="sumIncome">₹0.00
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Charts row -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-4 lg:p-6">
+                            <h3 class="font-bold mb-4 text-center sm:text-left">Expenses by Category</h3>
+                            <div class="relative h-64 sm:h-72 flex justify-center w-full">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow p-4 lg:p-6">
+                            <h3 class="font-bold mb-4 text-center sm:text-left">Spending Trend</h3>
+                            <div class="relative h-64 sm:h-72 flex justify-center w-full">
+                                <canvas id="trendChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Health Score Alert -->
+                    <div
+                        class="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-gray-800 dark:to-gray-700 rounded-xl shadow p-6 border dark:border-gray-600 flex flex-col sm:flex-row items-center justify-between">
+                        <div class="mb-4 sm:mb-0 text-center sm:text-left">
+                            <h3 class="font-bold text-lg mb-1">Financial Health Score</h3>
+                            <p class="text-sm text-gray-600 dark:text-gray-300" id="healthStatusDesc">Analyzing your
+                                data...</p>
+                        </div>
+                        <div class="relative w-24 h-24 flex-shrink-0">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                                <path stroke-dasharray="100, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    class="text-gray-200 dark:text-gray-600" stroke-width="3" stroke="currentColor"
+                                    fill="none" />
+                                <path id="healthCircle" stroke-dasharray="0, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                    class="text-blue-500 transition-all duration-1000" stroke-width="3"
+                                    stroke="currentColor" fill="none" />
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                <span class="text-xl font-bold" id="healthScoreNum">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Replace these empty views with JS generated logic later -->
+                <div id="expensesView" class="view-section hidden animate-fade-in w-full"></div>
+                <div id="budgetsView" class="view-section hidden animate-fade-in w-full"></div>
+                <div id="aiAdvisorView" class="view-section hidden animate-fade-in w-full"></div>
+                <div id="settingsView" class="view-section hidden animate-fade-in w-full"></div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Overlay for mobile sidebar -->
+    <div id="sidebarOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-10 hidden md:hidden"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- Use jspdf for client side report generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/charts.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').then((registration) => {
+                    console.log('ServiceWorker registration successful with scope:', registration.scope);
+                }, (err) => {
+                    console.log('ServiceWorker registration failed:', err);
+                });
+            });
+        }
+    </script>
+</body>
+
+</html>
