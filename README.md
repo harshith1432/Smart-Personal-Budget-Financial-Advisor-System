@@ -1,5 +1,7 @@
 # Smart-Personal-Budget-Financial-Advisor-System
 
+[![CI](https://github.com/harshith1432/Smart-Personal-Budget-Financial-Advisor-System/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/Smart-Personal-Budget-Financial-Advisor-System/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 *An intelligent, full-stack personal finance manager that tracks expenses, manages budgets, and provides AI-driven financial insights.*
 
 ## 🌟 Overview
